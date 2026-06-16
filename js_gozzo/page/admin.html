@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard (CRUD)</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <div class="top-brand">JS_GOZZO</div>
+
+    <div class="top-actions-right">
+      <a href="admin.html" class="btn btn-secondary btn-sm">Dashboard</a>
+      <button id="logoutBtn" class="btn btn-danger btn-sm">Logout</button>
+    </div>
+
+    <div class="container admin-vertical-layout">
+      <div class="admin-header">
+        <h2 class="admin-main-title">ADMIN MANAGEMENT Dashboard</h2>
+      </div>
+
+      <div class="card">
+        <h3>List of ALL USERS</h3>
+        <div style="overflow-x: auto; margin-top: 1rem">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Full Name</th>
+                <th>Role</th>
+                <th>Operations</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="max-width: 600px; margin: 2rem auto 0 auto">
+        <h3 id="formTitle">CREATE or UPDATE USER</h3>
+        <form id="adminCrudForm" style="margin-top: 1rem">
+          <input type="hidden" id="userIdField" />
+
+          <div class="form-group">
+            <label for="crudUsername">Username</label>
+            <input type="text" id="crudUsername" required />
+            <span class="error-msg" id="cUserError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="crudEmail">Email</label>
+            <input type="email" id="crudEmail" required />
+            <span class="error-msg" id="cEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="crudFirstName">First Name</label>
+            <input type="text" id="crudFirstName" required />
+          </div>
+
+          <div class="form-group">
+            <label for="crudLastName">Last Name</label>
+            <input type="text" id="crudLastName" required />
+          </div>
+
+          <div class="form-group" id="passGroup">
+            <label for="crudPassword">Password</label>
+            <input type="password" id="crudPassword" />
+            <span class="error-msg" id="cPassError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="crudRole">Role</label>
+            <select id="crudRole">
+              <option value="User">USER</option>
+              <option value="ADMIN">ADMIN</option>
+            </select>
+          </div>
+
+          <div class="button-double">
+            <button type="submit" id="submitCrudBtn" class="btn btn-primary">
+              CREATE USER
+            </button>
+            <button
+              type="button"
+              id="cancelEditBtn"
+              class="btn btn-secondary"
+              style="display: none"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="../js/crud.js"></script>
+  </body>
+</html>

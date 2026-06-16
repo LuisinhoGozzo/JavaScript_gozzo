@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>USER MANAGEMENT SYSTEM</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <div class="top-brand">JS_GOZZO</div>
+
+    <div class="container main-hero">
+      <h1>USER MANAGEMENT SYSTEM</h1>
+      <div class="button-double">
+        <a href="login.html" class="btn btn-apple-green">LOGIN</a>
+        <a href="register.html" class="btn btn-secondary">REGISTER</a>
+      </div>
+    </div>
+
+    <script type="module">
+      import { checkExternalPageGuard } from "../js/auth.js";
+      checkExternalPageGuard();
+    </script>
+  </body>
+</html>

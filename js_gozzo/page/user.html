@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PROFILE</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <style>
+      .profile-field {
+        margin-bottom: 1.5rem;
+      }
+      .profile-label {
+        font-weight: bold;
+        display: block;
+        color: var(--secondary);
+      }
+      .profile-value {
+        font-size: 1.2rem;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-brand">JS_GOZZO</div>
+
+    <div class="top-actions-right">
+      <span
+        id="welcomeUser"
+        style="font-size: 0.95rem; font-weight: 500; color: var(--secondary)"
+      ></span>
+      <a
+        href="admin.html"
+        id="adminLink"
+        style="display: none"
+        class="btn btn-secondary btn-sm"
+        >Dashboard</a
+      >
+      <button id="logoutBtn" class="btn btn-danger btn-sm">Logout</button>
+    </div>
+
+    <div class="container">
+      <h2
+        style="
+          text-align: center;
+          font-size: 2.2rem;
+          font-weight: bold;
+          margin-top: 3.5rem;
+          margin-bottom: 2rem;
+          color: var(--dark);
+        "
+      >
+        USER PROFILE
+      </h2>
+
+      <div class="card" style="max-width: 600px; margin: 0 auto">
+        <h3>Your Account Information</h3>
+
+        <div class="profile-field" style="margin-top: 2rem">
+          <label class="profile-label">Username</label>
+          <p id="viewUsername" class="profile-value"></p>
+        </div>
+
+        <div class="profile-field">
+          <label class="profile-label">First Name</label>
+          <p id="viewFirstName" class="profile-value"></p>
+        </div>
+
+        <div class="profile-field">
+          <label class="profile-label">Last Name</label>
+          <p id="viewLastName" class="profile-value"></p>
+        </div>
+
+        <div class="profile-field">
+          <label class="profile-label">Email</label>
+          <p id="viewEmail" class="profile-value"></p>
+        </div>
+
+        <div class="profile-field">
+          <label class="profile-label">Role</label>
+          <p id="viewRole" class="profile-value"></p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { checkUserAuthGuard, logout } from "../js/auth.js";
+      import { getSessionUser } from "../js/local-storage.js";
+
+      checkUserAuthGuard();
+
+      const currentUser = getSessionUser();
+
+      // Rellenar datos
+      document.getElementById("welcomeUser").textContent =
+        `Hello, ${currentUser.firstName}!`;
+      document.getElementById("viewUsername").textContent =
+        currentUser.username;
+      document.getElementById("viewFirstName").textContent =
+        currentUser.firstName;
+      document.getElementById("viewLastName").textContent =
+        currentUser.lastName;
+      document.getElementById("viewEmail").textContent = currentUser.email;
+      document.getElementById("viewRole").textContent = currentUser.role;
+
+      // Mostrar link a admin si corresponde
+      if (currentUser.role === "ADMIN" || currentUser.username === "gozzo") {
+        document.getElementById("adminLink").style.display = "inline-block";
+      }
+
+      document.getElementById("logoutBtn").addEventListener("click", logout);
+    </script>
+  </body>
+</html>

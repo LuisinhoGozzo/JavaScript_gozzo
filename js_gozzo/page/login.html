@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LOGIN</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <div class="top-brand">JS_GOZZO</div>
+
+    <div class="auth-card">
+      <h2
+        style="
+          text-align: center;
+          font-size: 3.8rem;
+          margin-bottom: 1.5rem;
+          color: var(--dark);
+          margin-top: -2.5rem;
+        "
+      >
+        LOG IN
+      </h2>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="usernameOrEmail">Username or Email</label>
+          <input type="text" id="usernameOrEmail" required />
+          <span class="error-msg" id="loginUserError"></span>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required />
+          <span class="error-msg" id="loginPassError"></span>
+        </div>
+
+        <button type="submit" class="btn btn-apple-green btn-block">
+          ENTER
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        Don't have an account? <a href="register.html">REGISTER here</a>
+      </p>
+      <p class="auth-footer"><a href="index.html">Back to HOME</a></p>
+    </div>
+
+    <script type="module" src="../js/login.js"></script>
+  </body>
+</html>
